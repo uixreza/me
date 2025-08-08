@@ -1,23 +1,16 @@
 "use client";
 
 import React from "react";
-import { RiHome6Line } from "react-icons/ri";
-import { CgProfile } from "react-icons/cg";
-import { HiOutlineShoppingBag } from "react-icons/hi2";
-import { GoBrowser } from "react-icons/go";
 import { IoSunnyOutline } from "react-icons/io5";
 import { PiMoonLight } from "react-icons/pi";
 import { useTheme } from "next-themes";
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
 import { HireButton } from "./UI/Buttons";
-import Link from "next/link";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import Image from "next/image";
 
 export default function Header() {
-  const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [switchThemeIcon, setSwitchThemeIcon] = useState(theme);
@@ -31,7 +24,7 @@ export default function Header() {
   // Render skeleton while mounting
   if (!mounted) {
     return (
-      <div className="bg-[var(--bg-70)] container rounded-xl p-3 flex flex-row items-center justify-between shadow-sm">
+      <div className=" bg-[var(--bg-70)] container rounded-xl p-3 flex flex-row items-center justify-between shadow-sm">
         <div className="flex flex-row items-center gap-4">
           <Skeleton circle height={20} width={20} />
           <Skeleton circle height={20} width={20} />
@@ -46,7 +39,7 @@ export default function Header() {
     );
   }
   return (
-    <div className="bg-[var(--bg-70)] container rounded-xl p-3 flex flex-row items-center justify-between shadow-sm">
+    <div className="fixed max-w-[46.5rem] w-[96%] mx-10 top-5 z-10 bg-[var(--bg-70)]/50 backdrop-blur-2xl rounded-xl p-3 flex flex-row items-center justify-between shadow-sm">
       <div>
         <Image
           src={"/assets/img/Icon.png"}

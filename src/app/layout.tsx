@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Jost } from "next/font/google";
 import "./globals.css";
 import Wrapper from "@/components/Wrapper";
 import Header from "@/components/Header";
+import Socials from "@/components/Socials";
+import Footer from "@/components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const JostFont = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
 });
 
@@ -26,12 +23,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased flex justify-center`}>
+      <body className={`${JostFont.variable}  antialiased flex justify-center`}>
         <Wrapper>
-          <div className="transition-all p-3 [&>*]:my-3 max-w-3xl w-full flex justify-center flex-col items-center">
+          <div className="transition-all px-3 py-28 [&>*]:my-3 max-w-3xl w-full flex justify-center flex-col items-center">
             <Header />
             {children}
+            <Socials />
+            <Footer />
           </div>
         </Wrapper>
       </body>

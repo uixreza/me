@@ -2,6 +2,7 @@ import React from "react";
 import { CiCirclePlus } from "react-icons/ci";
 import { MdCopyAll } from "react-icons/md";
 import { IoIosArrowRoundForward } from "react-icons/io";
+
 type Props = {
   action?: () => void;
 };
@@ -22,6 +23,13 @@ export const CopyEmailButton = ({ action }: Props) => {
       className="text-[15px] cursor-pointer font-light border-2 border-[var(--bg-50)] transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
       <MdCopyAll />
       Copy Email
+    </button>
+  );
+};
+export const BackToHome = () => {
+  return (
+    <button className="text-[15px] cursor-pointer font-light border-2 border-[var(--bg-50)] transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
+      Return Home
     </button>
   );
 };
