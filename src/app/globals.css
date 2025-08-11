@@ -17,6 +17,10 @@
 
 body {
   background: var(--bg-100);
+  background-image: url("/assets/img/nnnoise.svg");
+  background-repeat: repeat; /* repeats the pattern */
+  background-size: auto; /* or change to e.g. 200px if you want scaling */
+  background-attachment: fixed; /* keeps it in place */
   color: var(--foreground);
   font-family: Jost;
 }

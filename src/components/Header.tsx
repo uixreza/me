@@ -24,7 +24,7 @@ export default function Header() {
   // Render skeleton while mounting
   if (!mounted) {
     return (
-      <div className=" bg-[var(--bg-70)] container rounded-xl p-3 flex flex-row items-center justify-between shadow-sm">
+      <div className=" bg-[var(--bg-70)] fixed max-w-[46.5rem] w-[96%] mx-10 top-5 z-10 rounded-xl p-3 flex flex-row items-center justify-between shadow-sm">
         <div className="flex flex-row items-center gap-4">
           <Skeleton circle height={20} width={20} />
           <Skeleton circle height={20} width={20} />
@@ -38,8 +38,12 @@ export default function Header() {
       </div>
     );
   }
+  const playSwitchSound = () => {
+    const audio = new Audio("/assets/sound/switch.mp3"); // put your file in /public
+    audio.play();
+  };
   return (
-    <div className="fixed max-w-[46.5rem] w-[96%] mx-10 top-5 z-10 bg-[var(--bg-70)]/50 backdrop-blur-2xl rounded-xl p-3 flex flex-row items-center justify-between shadow-sm">
+    <div className="fixed max-w-[46.5rem] w-[96%] mx-10 top-8 z-10 bg-[var(--bg-70)]/50 backdrop-blur-2xl rounded-xl p-3 flex flex-row items-center justify-between shadow-sm">
       <div>
         <Image
           src={"/assets/img/Icon.png"}
@@ -85,11 +89,20 @@ export default function Header() {
       </div> */}
       <div className="flex flex-row items-center gap-4 [&>*]:cursor-pointer">
         {switchThemeIcon === "dark" ? (
-          <PiMoonLight className="w-5 h-5" onClick={() => setTheme("dark")} />
+          <PiMoonLight
+            className="w-5 h-5"
+            onClick={() => {
+              setTheme("dark");
+              playSwitchSound();
+            }}
+          />
         ) : (
           <IoSunnyOutline
             className="w-5 h-5"
-            onClick={() => setTheme("light")}
+            onClick={() => {
+              setTheme("light");
+              playSwitchSound();
+            }}
           />
         )}
         <HireButton />
