@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Jost } from "next/font/google";
 import "../globals.css";
 import Wrapper from "@/components/Wrapper";
 import Header from "@/components/Header";
@@ -8,8 +7,6 @@ import Footer from "@/components/Footer";
 import Marquee from "@/components/UI/Marquee";
 import { Toaster } from "react-hot-toast";
 import Controller from "@/components/Controller";
-
-
 
 export const metadata: Metadata = {
   title: "Reza Kamali | Portfolio",

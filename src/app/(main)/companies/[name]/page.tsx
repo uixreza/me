@@ -1,4 +1,3 @@
-import { BackToHome } from "@/components/UI/Buttons";
 import { Metadata } from "next";
 import { contributions } from "../../../../../public/dt";
 import { GoNorthStar } from "react-icons/go";
@@ -10,6 +9,7 @@ import { HiOutlineCalendar, HiOutlineBriefcase } from "react-icons/hi";
 import { BiTime } from "react-icons/bi";
 import Image from "next/image";
 import { IoArrowBackCircle } from "react-icons/io5";
+import Link from "next/link";
 
 type CompanyPageProps = {
   params: Promise<{ name: string }>;
@@ -62,13 +62,13 @@ export default async function CompanyPage({
       <div className="relative w-full h-[18rem] sm:h-[22rem] md:h-[25rem] lg:h-[28rem] xl:h-[30rem] rounded-xl sm:rounded-2xl overflow-hidden group">
         {/* Pretty back button - positioned absolutely on top of image */}
         <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-30">
-          <a
+          <Link
             href="/"
             className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-black/30 backdrop-blur-md rounded-full text-white/90 hover:text-white border border-white/20 hover:border-white/40 transition-all duration-300 group shadow-lg text-xs sm:text-sm">
             <IoArrowBackCircle className="text-lg sm:text-xl group-hover:-translate-x-1 transition-transform" />
             <span className="font-medium hidden xs:inline">Back to Home</span>
             <span className="font-medium xs:hidden">Back</span>
-          </a>
+          </Link>
         </div>
 
         <ImageWithLoader
@@ -208,12 +208,12 @@ export default async function CompanyPage({
 
       {/* Back to home - Bottom with same style */}
       <div className="flex justify-start mt-8 sm:mt-10 md:mt-12 pt-1 sm:pt-2">
-        <a
+        <Link
           href="/"
           className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-[var(--bg-80)] hover:bg-[var(--bg-90)] backdrop-blur-md rounded-full text-[var(--text)] hover:text-purple-400 border border-[var(--border)] hover:border-purple-400/50 transition-all duration-300 group shadow-md text-xs sm:text-sm">
           <IoArrowBackCircle className="text-lg sm:text-xl group-hover:-translate-x-1 transition-transform" />
           <span className="font-medium">Back to Home</span>
-        </a>
+        </Link>
       </div>
     </main>
   );

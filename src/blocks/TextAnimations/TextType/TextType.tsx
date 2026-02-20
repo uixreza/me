@@ -1,5 +1,6 @@
-"use client";
 /* eslint-disable */
+"use client";
+
 import { ElementType, useEffect, useRef, useState, createElement } from "react";
 import { gsap } from "gsap";
 
@@ -77,7 +78,7 @@ const TextType = ({
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     observer.observe(containerRef.current);
@@ -132,11 +133,11 @@ const TextType = ({
           timeout = setTimeout(
             () => {
               setDisplayedText(
-                (prev) => prev + processedText[currentCharIndex]
+                (prev) => prev + processedText[currentCharIndex],
               );
               setCurrentCharIndex((prev) => prev + 1);
             },
-            variableSpeed ? getRandomSpeed() : typingSpeed
+            variableSpeed ? getRandomSpeed() : typingSpeed,
           );
         } else if (textArray.length > 1) {
           timeout = setTimeout(() => {
@@ -192,7 +193,7 @@ const TextType = ({
         } ${cursorClassName}`}>
         {cursorCharacter}
       </span>
-    )
+    ),
   );
 };
 

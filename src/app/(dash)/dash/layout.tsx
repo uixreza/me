@@ -18,7 +18,7 @@ export default function DashboardLayout({
 
   useEffect(() => {
     router.push("/");
-  }, []);
+  }, [router]);
   if (!mounted) return null;
 
   return (
