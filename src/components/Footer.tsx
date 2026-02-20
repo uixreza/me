@@ -10,8 +10,8 @@ export default function Footer() {
         </span>{" "}
         uixreza. All rights reserved.
       </span>
-      <span className="text-[10px] opacity-70">
-        Developed with 🥲 By Reza Kamali
+      <span className="text-[13px] opacity-70">
+        Developed with 🤔 By Reza Kamali
       </span>
     </div>
   );

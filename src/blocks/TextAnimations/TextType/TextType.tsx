@@ -1,9 +1,5 @@
-/*
-	Installed from https://reactbits.dev/ts/tailwind/
-*/
-
 "use client";
-
+/* eslint-disable */
 import { ElementType, useEffect, useRef, useState, createElement } from "react";
 import { gsap } from "gsap";
 
@@ -58,7 +54,7 @@ const TextType = ({
   const containerRef = useRef<HTMLElement>(null);
 
   const textArray = Array.isArray(text) ? text : [text];
-
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const getRandomSpeed = () => {
     if (!variableSpeed) return typingSpeed;
     const { min, max } = variableSpeed;
@@ -81,7 +77,7 @@ const TextType = ({
           }
         });
       },
-      { threshold: 0.1 },
+      { threshold: 0.1 }
     );
 
     observer.observe(containerRef.current);
@@ -136,11 +132,11 @@ const TextType = ({
           timeout = setTimeout(
             () => {
               setDisplayedText(
-                (prev) => prev + processedText[currentCharIndex],
+                (prev) => prev + processedText[currentCharIndex]
               );
               setCurrentCharIndex((prev) => prev + 1);
             },
-            variableSpeed ? getRandomSpeed() : typingSpeed,
+            variableSpeed ? getRandomSpeed() : typingSpeed
           );
         } else if (textArray.length > 1) {
           timeout = setTimeout(() => {
@@ -191,11 +187,12 @@ const TextType = ({
     showCursor && (
       <span
         ref={cursorRef}
-        className={`ml-1 inline-block opacity-100 ${shouldHideCursor ? "hidden" : ""} ${cursorClassName}`}
-      >
+        className={`ml-1 inline-block opacity-100 ${
+          shouldHideCursor ? "hidden" : ""
+        } ${cursorClassName}`}>
         {cursorCharacter}
       </span>
-    ),
+    )
   );
 };
 

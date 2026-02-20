@@ -5,15 +5,15 @@ import { MdCopyAll } from "react-icons/md";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { PiMailbox } from "react-icons/pi";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+
 type Props = {
   action?: () => void;
 };
 type copyProps = {
-  handleCopy: any;
+  handleCopy: () => void;
 };
 // all buttons
-export const HireButton = ({ action }: Props) => {
+export const HireButton = () => {
   const router = useRouter();
   return (
     <button
@@ -24,7 +24,7 @@ export const HireButton = ({ action }: Props) => {
     </button>
   );
 };
-export const SendMail = ({ action }: Props) => {
+export const SendMail = () => {
   return (
     <button className="text-[15px] cursor-pointer font-light bg-[var(--bg-50)] shadow-md hover:shadow-none transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
       <PiMailbox />

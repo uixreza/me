@@ -1,12 +1,10 @@
 import React from "react";
 import TextType from "@/blocks/TextAnimations/TextType/TextType";
+import { Marqs } from "../../../public/dt";
 export default function Marquee() {
   return (
     <TextType
-      text={[
-        "Checkout my Instagram for more content.",
-        "For more projects visit my Github.",
-      ]}
+      text={Marqs}
       typingSpeed={75}
       pauseDuration={4000}
       showCursor={true}

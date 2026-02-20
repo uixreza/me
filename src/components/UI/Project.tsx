@@ -6,26 +6,34 @@ type Props = {
   image: string;
   name: string;
   role: string;
-  link?: string;
 };
 
-export default function Project({ image, name, role, link }: Props) {
+export default function Project({ image, name, role }: Props) {
   return (
-    <li className="bg-[var(--bg-30)] border cursor-pointer hover:shadow-md border-[var(--bg-100)] transition-shadow py-3 px-5 flex flex-row items-center justify-between rounded-2xl">
-      <a className="flex flex-row items-center gap-4">
-        <Image
-          src={image}
-          width={70}
-          height={70}
-          alt="Hominex Company"
-          className="rounded-full p-3 bg-[var(--bg-50)] md:w-[70px] md:h-[70px] w-[50px] h-[50px]"
-        />
-        <div className="flex flex-col gap-1">
-          <span className="text-[15px] md:text-[18px]">{name}</span>
-          <span className="opacity-50 text-[10px] md:text-[15px]">{role}</span>
+    <li className="group h-full">
+      <div className="block h-full">
+        <div className="h-full bg-[var(--bg-30)]/30 backdrop-blur-sm rounded-2xl p-4 transition-all duration-300 hover:bg-[var(--bg-30)]/50 hover:translate-y-[-2px]">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-[var(--bg-50)]/50 backdrop-blur-sm overflow-hidden flex-shrink-0">
+              <Image
+                src={image}
+                width={40}
+                height={40}
+                unoptimized
+                alt={name}
+                className="w-full h-full object-cover p-1.5"
+              />
+            </div>
+
+            <div className="flex-1 min-w-0">
+              <h3 className="text-sm font-medium truncate">{name}</h3>
+              <p className="text-xs opacity-40 truncate">{role}</p>
+            </div>
+
+            <IoIosArrowForward className="text-xs opacity-30 group-hover:opacity-60 group-hover:translate-x-1 transition-all" />
+          </div>
         </div>
-      </a>
-      <IoIosArrowForward className="md:text-[1.3rem] text-[1rem] opacity-70" />
+      </div>
     </li>
   );
 }

@@ -7,7 +7,7 @@ export default function notFound() {
       <div className="flex flex-col gap-3 justify-center items-center">
         <span className="text-7xl">👀</span>
         <span className="text-4xl">Page not found.</span>
-        <span className="opacity-70 mb-10">The page dosen't exist.</span>
+        <span className="opacity-70 mb-10">The page does not exist.</span>
         <BackToHome />
       </div>
     </div>
