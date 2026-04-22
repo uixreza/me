@@ -26,6 +26,8 @@ import {
 } from "@/components/UI/Buttons";
 import { useTheme } from "next-themes";
 import Link from "next/link";
+import { MdOutlineDownloading } from "react-icons/md";
+import toast from "react-hot-toast";
 
 export default function Home() {
   const imageBoxRef = useRef<HTMLDivElement>(null);
@@ -77,7 +79,7 @@ export default function Home() {
     {
       icon: <HiOutlineCode />,
       name: "Web Development",
-      desc: "React, Next.js, Node.js",
+      desc: "React, Next.js, Nest.js",
     },
     {
       icon: <HiOutlineDeviceMobile />,
@@ -102,7 +104,7 @@ export default function Home() {
           <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
           Full-Stack Developer
         </span>
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--bg-50)]/50 shadow backdrop-blur-sm rounded-full">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--bg-50)]/50 shadow rounded-full">
           <HiOutlineSparkles className="w-4 h-4 opacity-70" />
           <span className="text-xs opacity-70">Available for work</span>
         </div>
@@ -120,7 +122,7 @@ export default function Home() {
           />
 
           <p className="leading-7 text-center md:text-left opacity-70 text-lg min-md:text-wrap z-[20] pr-7">
-            Web & App developer from Iran (🇮🇷) crafting digital experiences that
+            Web & App developer from Iran 🇮🇷 crafting digital experiences that
             combine{" "}
             <span className="text-[var(--foreground)] font-semibold">
               beautiful design
@@ -248,7 +250,7 @@ export default function Home() {
             <div className="text-xs opacity-50">Clients</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold">7+</div>
+            <div className="text-2xl font-bold">12+</div>
             <div className="text-xs opacity-50">Years</div>
           </div>
         </div>
@@ -275,10 +277,18 @@ export default function Home() {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
-          <button className="px-8 cursor-pointer py-3 bg-[var(--bg-50)]/30 hover:bg-[var(--bg-50)]/50 backdrop-blur-sm rounded-xl font-medium transition-all hover:scale-105">
-            View Resume
-          </button>
-          <button className="px-8 py-3 cursor-pointer bg-[var(--bg-50)]/50 hover:bg-[var(--bg-50)]/70 backdrop-blur-sm rounded-xl font-medium transition-all hover:scale-105 flex items-center gap-2">
+          <a
+            href="/assets/Resume.pdf"
+            download={true}
+            className="px-8 shadow-lg cursor-pointer py-3 bg-[var(--bg-50)]/30 hover:bg-[var(--bg-50)]/50 backdrop-blur-sm rounded-xl font-medium transition-all hover:scale-105 flex items-center gap-2">
+            Resume
+            <MdOutlineDownloading className="w-5 h-5" />
+          </a>
+          <button
+            onClick={() =>
+              toast.loading("feature's not ready yet!", { duration: 4000 })
+            }
+            className="px-8 shadow-lg py-3 cursor-pointer bg-[var(--bg-50)]/50 hover:bg-[var(--bg-50)]/70 backdrop-blur-sm rounded-xl font-medium transition-all hover:scale-105 flex items-center gap-2">
             Schedule Call
             <TbArrowNarrowRight className="w-5 h-5" />
           </button>

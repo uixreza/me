@@ -10,7 +10,7 @@ export default function Marquee() {
       showCursor={true}
       loop={true}
       cursorCharacter="_"
-      className="fixed md:text-[15px] text-[10px] top-0 w-full h-fit py-1 z-10 bg-black text-white text-center"
+      className="fixed md:text-[15px] text-[10px] top-0 w-full h-fit py-1 z-50 bg-black text-white text-center"
     />
   );
 }

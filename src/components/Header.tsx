@@ -77,9 +77,9 @@ export default function Header() {
       <header className="fixed top-6 py-3 sm:py-0  lg:top-8 left-1/2 -translate-x-1/2 w-[95%] sm:w-[92%] md:w-[90%] max-w-[46.5rem] z-[9999]">
         <div className="relative">
           {/* Main Header */}
-          <div className="relative bg-[var(--bg-70)]/70 backdrop-blur-xl rounded-2xl shadow-2xl shadow-purple-500/10">
+          <div className="relative bg-[var(--bg-70)]/70 backdrop-blur-xl rounded-2xl">
             {/* Inner gradient */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white/[0.07] to-transparent rounded-2xl pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b rounded-2xl pointer-events-none" />
 
             <div className="relative flex items-center justify-between p-2 sm:p-3 md:p-3.5">
               {/* Logo with glow */}

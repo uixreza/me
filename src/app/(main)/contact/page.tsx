@@ -12,6 +12,7 @@ import {
 import { HiOutlineSparkles } from "react-icons/hi";
 import { email as contactEmail } from "../../../../public/dt";
 import dynamic from "next/dynamic";
+import toast from "react-hot-toast";
 
 // Dynamically import the map component with no SSR
 const IranMap = dynamic(() => import("@/components/IranMap"), {
@@ -75,6 +76,10 @@ export default function ContactPage() {
       setTimeout(() => setIsSent(false), 3000);
     }, 1500);
   };
+
+  useEffect(() => {
+    if (isSent) toast.success("I got your message ✌️📬");
+  }, [isSent]);
 
   if (!mounted) return null;
 
@@ -241,19 +246,6 @@ export default function ContactPage() {
               </button>
             </form>
           </div>
-        </div>
-      </div>
-
-      {/* Success Toast */}
-      <div
-        className={`fixed bottom-6 left-1/2 -translate-x-1/2 transition-all duration-500 ${
-          isSent
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 translate-y-10 pointer-events-none"
-        }`}>
-        <div className="bg-green-500/90 backdrop-blur-sm text-white px-6 py-3 rounded-full flex items-center gap-2 shadow-lg">
-          <FiCheckCircle className="w-5 h-5" />
-          <span>Message sent successfully!</span>
         </div>
       </div>
     </div>

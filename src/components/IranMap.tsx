@@ -1,5 +1,5 @@
 /* eslint-disable */
-// app/components/IranMap.tsx
+// @ts-nocheck
 "use client";
 
 import { VectorMap } from "@react-jvectormap/core";
