@@ -2,6 +2,7 @@
 // @ts-nocheck
 "use client";
 
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { VectorMap } from "@react-jvectormap/core";
 import { worldMill } from "@react-jvectormap/world";
 
@@ -43,103 +44,237 @@ const cities = [
 // Iran's region code
 const IRAN_CODE = "IR";
 
-export default function IranMap({ selectedCity, onCitySelect }: IranMapProps) {
-  // Handle marker click
-  const onMarkerClick = (event: any, index: number) => {
-    const city = cities[index];
-    onCitySelect(city.name);
-  };
+// Country name mapping for clickable regions (jvectormap uses ISO codes)
+const COUNTRY_NAMES: Record<string, string> = {
+  US: "United States",
+  GB: "United Kingdom",
+  CA: "Canada",
+  AU: "Australia",
+  DE: "Germany",
+  FR: "France",
+  IT: "Italy",
+  ES: "Spain",
+  PT: "Portugal",
+  NL: "Netherlands",
+  BE: "Belgium",
+  CH: "Switzerland",
+  AT: "Austria",
+  SE: "Sweden",
+  NO: "Norway",
+  DK: "Denmark",
+  FI: "Finland",
+  PL: "Poland",
+  CZ: "Czech Republic",
+  SK: "Slovakia",
+  HU: "Hungary",
+  RO: "Romania",
+  BG: "Bulgaria",
+  GR: "Greece",
+  RU: "Russia",
+  UA: "Ukraine",
+  TR: "Turkey",
+  AE: "United Arab Emirates",
+  SA: "Saudi Arabia",
+  QA: "Qatar",
+  KW: "Kuwait",
+  BH: "Bahrain",
+  OM: "Oman",
+  JO: "Jordan",
+  LB: "Lebanon",
+  SY: "Syria",
+  IQ: "Iraq",
+  EG: "Egypt",
+  MA: "Morocco",
+  DZ: "Algeria",
+  TN: "Tunisia",
+  LY: "Libya",
+  NG: "Nigeria",
+  ZA: "South Africa",
+  KE: "Kenya",
+  IN: "India",
+  PK: "Pakistan",
+  AF: "Afghanistan",
+  BD: "Bangladesh",
+  LK: "Sri Lanka",
+  NP: "Nepal",
+  CN: "China",
+  JP: "Japan",
+  KR: "South Korea",
+  TW: "Taiwan",
+  HK: "Hong Kong",
+  SG: "Singapore",
+  MY: "Malaysia",
+  TH: "Thailand",
+  VN: "Vietnam",
+  PH: "Philippines",
+  ID: "Indonesia",
+  AZ: "Azerbaijan",
+  GE: "Georgia",
+  AM: "Armenia",
+  KZ: "Kazakhstan",
+  UZ: "Uzbekistan",
+  MX: "Mexico",
+  BR: "Brazil",
+  AR: "Argentina",
+  CL: "Chile",
+  CO: "Colombia",
+  PE: "Peru",
+  VE: "Venezuela",
+  NZ: "New Zealand",
+};
 
-  // Create marker data with dynamic styling
-  const markers = cities.map((city) => ({
-    latLng: [city.lat, city.lng] as [number, number],
-    name: city.name,
-    style: {
-      fill: selectedCity === city.name ? "#3B82F6" : "var(--bg-30)",
-      stroke: "#fff",
-      strokeWidth: selectedCity === city.name ? 2 : 1,
-      r: selectedCity === city.name ? 8 : 5,
-    },
-  }));
+export default function IranMap({ selectedCity, onCitySelect }: IranMapProps) {
+  const mapRef = useRef(null);
+  const onSelectRef = useRef(onCitySelect);
+  onSelectRef.current = onCitySelect;
+
+  // Handle marker click
+  const onMarkerClick = useCallback((event: any, index: number) => {
+    const city = cities[index];
+    if (city) onSelectRef.current(city.name);
+  }, []);
+
+  // Handle region (country) click
+  const onRegionClick = useCallback((event: any, code: string) => {
+    const upper = code.toUpperCase();
+    if (upper === "IR") return;
+    onSelectRef.current(COUNTRY_NAMES[upper] || upper);
+  }, []);
+
+  // Static markers (style is updated imperatively to avoid map re-init)
+  const markers = useMemo(
+    () =>
+      cities.map((city) => ({
+        latLng: [city.lat, city.lng] as [number, number],
+        name: city.name,
+      })),
+    [],
+  );
+
+  // Stable props -> map instance is created only once
+  const vectorMapProps = useMemo(
+    () => ({
+      backgroundColor: "transparent",
+      containerStyle: {
+        width: "100%",
+        height: "100%",
+      },
+      containerClassName: "map",
+      focusOn: {
+        x: 0.5,
+        y: 0.5,
+        scale: 4,
+        animate: true,
+        region: [IRAN_CODE],
+      },
+      regionFocus: {
+        scale: 4,
+        region: IRAN_CODE,
+        animate: true,
+      },
+      regionStyle: {
+        initial: {
+          fill: "var(--bg-50)",
+          fillOpacity: 0.9,
+          stroke: "var(--foreground)",
+          strokeWidth: 0.5,
+          strokeOpacity: 0.5,
+          cursor: "pointer",
+        },
+        hover: {
+          fill: "#3B82F6",
+          fillOpacity: 0.8,
+          cursor: "pointer",
+        },
+      },
+      series: {
+        regions: [
+          {
+            values: {
+              [IRAN_CODE]: "#3B82F6",
+            },
+            attribute: "fill",
+          },
+        ],
+      },
+      markers,
+      markerStyle: {
+        initial: {
+          fill: "var(--bg-30)",
+          stroke: "#fff",
+          strokeWidth: 1,
+          r: 5,
+          cursor: "pointer",
+        },
+        hover: {
+          fill: "#3B82F6",
+          stroke: "#fff",
+          strokeWidth: 2,
+          r: 8,
+          cursor: "pointer",
+        },
+      },
+      onMarkerClick,
+      onRegionClick,
+      zoomOnScroll: true,
+      zoomButtons: true,
+    }),
+    [markers, onMarkerClick, onRegionClick],
+  );
+
+  // Imperatively highlight the selected marker / country
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (map.markers) {
+      cities.forEach((city, i) => {
+        const shape = map.markers[i]?.element?.shape;
+        if (shape) {
+          shape.setStyle(
+            "fill",
+            selectedCity === city.name ? "#3B82F6" : "var(--bg-30)",
+          );
+        }
+      });
+    }
+
+    if (map.regions) {
+      Object.keys(map.regions).forEach((code) => {
+        const shape = map.regions[code]?.element?.shape;
+        if (!shape) return;
+        const upper = code.toUpperCase();
+        const isSelected =
+          upper !== IRAN_CODE &&
+          selectedCity === (COUNTRY_NAMES[upper] || upper);
+        shape.setStyle(
+          "fill",
+          upper === IRAN_CODE
+            ? "#3B82F6"
+            : isSelected
+              ? "#3B82F6"
+              : "var(--bg-50)",
+        );
+      });
+    }
+  }, [selectedCity]);
 
   return (
     <div className="relative w-full h-[300px] md:h-[400px] bg-[var(--bg-70)]/50 rounded-xl overflow-hidden">
-      <VectorMap
-        map={worldMill}
-        backgroundColor="transparent"
-        containerStyle={{
-          width: "100%",
-          height: "100%",
-        }}
-        containerClassName="map"
-        // Focus on Iran with zoom
-        focusOn={{
-          x: 0.5,
-          y: 0.5,
-          scale: 4,
-          animate: true,
-          region: [IRAN_CODE], // Focus on Iran specifically
-        }}
-        // Alternative: Use regionFocus to zoom on Iran
-        regionFocus={{
-          scale: 4,
-          region: IRAN_CODE,
-          animate: true,
-        }}
-        // Region styling
-        regionStyle={{
-          initial: {
-            fill: "var(--bg-50)",
-            fillOpacity: 0.9,
-            stroke: "var(--foreground)",
-            strokeWidth: 0.5,
-            strokeOpacity: 0.5,
-            cursor: "pointer",
-          },
-          hover: {
-            fill: "#3B82F6",
-            fillOpacity: 0.8,
-            cursor: "pointer",
-          },
-        }}
-        // Highlight Iran
-        series={{
-          regions: [
-            {
-              values: {
-                [IRAN_CODE]: "#3B82F6",
-              },
-              attribute: "fill",
-            },
-          ],
-        }}
-        // Markers for cities
-        markers={markers}
-        markerStyle={{
-          initial: {
-            fill: "var(--bg-30)",
-            stroke: "#fff",
-            strokeWidth: 1,
-            r: 5,
-            cursor: "pointer",
-          },
-          hover: {
-            fill: "#3B82F6",
-            stroke: "#fff",
-            strokeWidth: 2,
-            r: 8,
-            cursor: "pointer",
-          },
-        }}
-        onMarkerClick={onMarkerClick}
-        zoomOnScroll={true}
-        zoomButtons={true}
-      />
+      <VectorMap map={worldMill} mapRef={mapRef} {...vectorMapProps} />
 
-      {/* Interactive hint */}
-      <div className="absolute bottom-2 left-2 text-[10px] opacity-40 bg-[var(--bg-70)]/50 px-2 py-1 rounded-full">
-        {cities.length} cities • Click any marker
-      </div>
+      {/* Selected place badge at the bottom corner of the map */}
+      {selectedCity && (
+        <div className="absolute bottom-2 left-2 z-10 inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--bg-70)]/80 backdrop-blur-md rounded-full text-xs shadow-lg border border-[var(--foreground)]/10">
+          <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+          <span className="font-medium">{selectedCity}</span>
+          <button
+            onClick={() => onSelectRef.current("")}
+            className="text-xs opacity-60 hover:opacity-100">
+            ✕
+          </button>
+        </div>
+      )}
     </div>
   );
 }

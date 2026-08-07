@@ -24,3 +24,36 @@ body {
   color: var(--foreground);
   font-family: Jost;
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+  body {
+    background: #ffffff;
+    background-image: none;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #resume-document,
+  #resume-document * {
+    visibility: visible;
+  }
+  #resume-document {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  #resume-document section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

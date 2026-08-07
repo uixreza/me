@@ -21,7 +21,9 @@ type infoType = {
   Name: string;
   Title: string;
   Icon: string;
+  Icons?: string[];
   Image: string;
+  Video?: string;
   Position: string;
   Time: string;
   Links: { url: string; title: string }[];
@@ -71,12 +73,23 @@ export default async function CompanyPage({
           </Link>
         </div>
 
-        <ImageWithLoader
-          src={info.Image}
-          alt={info.Name}
-          priority
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-        />
+        {info.Video ? (
+          <video
+            src={info.Video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <ImageWithLoader
+            src={info.Image}
+            alt={info.Name}
+            priority
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+        )}
 
         {/* Overlay Content */}
         <div className="absolute bottom-0 left-0 right-0 z-20 p-4 sm:p-5 md:p-6 lg:p-8 text-white">
@@ -188,18 +201,26 @@ export default async function CompanyPage({
           )}
 
           {/* Company Icon - Using Next.js Image */}
-          {info.Icon && (
+          {(info.Icons || info.Icon) && (
             <div className="pt-2 sm:pt-3 md:pt-4">
               <h3 className="text-xs sm:text-sm font-medium text-[var(--text-40)] uppercase tracking-wider mb-2 sm:mb-3">
                 Company Icon
               </h3>
-              <div className="relative w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-lg bg-[var(--bg-80)] overflow-hidden">
-                <Image
-                  src={info.Icon}
-                  alt={info.Name}
-                  fill
-                  className="object-contain"
-                />
+              <div className="flex items-center gap-2 sm:gap-3">
+                {(info.Icons || [info.Icon])
+                  .filter(Boolean)
+                  .map((icon, i) => (
+                    <div
+                      key={i}
+                      className="relative w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-lg bg-[var(--bg-80)] overflow-hidden">
+                      <Image
+                        src={icon}
+                        alt={info.Name}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                  ))}
               </div>
             </div>
           )}

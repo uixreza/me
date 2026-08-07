@@ -5,7 +5,7 @@ import { MdCopyAll } from "react-icons/md";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { PiMailbox } from "react-icons/pi";
 import { useRouter } from "next/navigation";
-
+import { HiOutlineLogin } from "react-icons/hi";
 type Props = {
   action?: () => void;
 };
@@ -21,6 +21,17 @@ export const HireButton = () => {
       className="text-[15px] cursor-pointer font-light bg-[var(--bg-50)] shadow-md hover:shadow-none transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
       <CiCirclePlus />
       Hire Me
+    </button>
+  );
+};
+export const LoginButton = () => {
+  const router = useRouter();
+  return (
+    <button
+      onClick={() => router.push("/contact")}
+      className="text-[15px] cursor-pointer font-light bg-purple-500/10 shadow-md hover:shadow-none transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
+      <HiOutlineLogin />
+      Login
     </button>
   );
 };

@@ -24,20 +24,6 @@ const IranMap = dynamic(() => import("@/components/IranMap"), {
   ),
 });
 
-// Cities list for the selection buttons
-const cities = [
-  { name: "Tehran" },
-  { name: "Isfahan" },
-  { name: "Shiraz" },
-  { name: "Tabriz" },
-  { name: "Mashhad" },
-  { name: "Ahvaz" },
-  { name: "Kermanshah" },
-  { name: "Rasht" },
-  { name: "Yazd" },
-  { name: "Qom" },
-];
-
 export default function ContactPage() {
   const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -67,14 +53,25 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate sending email
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, location: selectedCity }),
+      });
+
+      if (!res.ok) throw new Error("Failed to send");
+
       setIsSent(true);
-      setIsSubmitting(false);
       setFormData({ name: "", email: "", message: "" });
       setSelectedCity("");
       setTimeout(() => setIsSent(false), 3000);
-    }, 1500);
+    } catch (error) {
+      console.error("Failed to send message:", error);
+      toast.error("Something went wrong, please try again 😔");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   useEffect(() => {
@@ -111,36 +108,6 @@ export default function ContactPage() {
             selectedCity={selectedCity}
             onCitySelect={handleCitySelect}
           />
-
-          {/* City Selection Grid */}
-          <div className="mt-6">
-            <div className="flex flex-wrap gap-2">
-              {cities.map((city) => (
-                <button
-                  key={city.name}
-                  onClick={() => handleCitySelect(city.name)}
-                  className={`px-4 py-2 rounded-full text-sm transition-all duration-300 ${
-                    selectedCity === city.name
-                      ? "bg-blue-500 text-white shadow-lg shadow-blue-500/30"
-                      : "bg-[var(--bg-50)]/30 hover:bg-[var(--bg-50)]/50 backdrop-blur-sm"
-                  }`}>
-                  {city.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Selected City Display */}
-          {selectedCity && (
-            <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-blue-500/20 backdrop-blur-sm rounded-full">
-              <span className="text-sm">Selected: {selectedCity}</span>
-              <button
-                onClick={() => setSelectedCity("")}
-                className="text-xs opacity-60 hover:opacity-100">
-                ✕
-              </button>
-            </div>
-          )}
         </div>
       </div>
 
@@ -194,7 +161,7 @@ export default function ContactPage() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2.5 bg-[var(--bg-70)]/50 backdrop-blur-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--foreground)]/20 transition-all placeholder:opacity-30"
+                  className="w-full px-4 py-2.5 bg-[var(--bg-70)]/50 backdrop-blur-sm rounded-xl border border-[var(--foreground)]/15 focus:outline-none focus:ring-2 focus:ring-[var(--foreground)]/20 focus:border-[var(--foreground)]/30 transition-all placeholder:opacity-45"
                   placeholder="John Doe"
                 />
               </div>
@@ -210,7 +177,7 @@ export default function ContactPage() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2.5 bg-[var(--bg-70)]/50 backdrop-blur-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--foreground)]/20 transition-all placeholder:opacity-30"
+                  className="w-full px-4 py-2.5 bg-[var(--bg-70)]/50 backdrop-blur-sm rounded-xl border border-[var(--foreground)]/15 focus:outline-none focus:ring-2 focus:ring-[var(--foreground)]/20 focus:border-[var(--foreground)]/30 transition-all placeholder:opacity-45"
                   placeholder="john@example.com"
                 />
               </div>
@@ -226,7 +193,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   required
                   rows={4}
-                  className="w-full px-4 py-2.5 bg-[var(--bg-70)]/50 backdrop-blur-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--foreground)]/20 transition-all resize-none placeholder:opacity-30"
+                  className="w-full px-4 py-2.5 bg-[var(--bg-70)]/50 backdrop-blur-sm rounded-xl border border-[var(--foreground)]/15 focus:outline-none focus:ring-2 focus:ring-[var(--foreground)]/20 focus:border-[var(--foreground)]/30 transition-all resize-none placeholder:opacity-45"
                   placeholder="Tell me about your project..."
                 />
               </div>

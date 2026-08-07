@@ -22,7 +22,6 @@ import { contributions, email } from "../../../public/dt";
 import {
   HireButton,
   CopyEmailButton,
-  ViewAllButton,
 } from "@/components/UI/Buttons";
 import { useTheme } from "next-themes";
 import Link from "next/link";
@@ -222,7 +221,6 @@ export default function Home() {
             <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
             Featured Work
           </span>
-          <ViewAllButton />
         </div>
 
         {/* Projects Grid */}
@@ -277,21 +275,20 @@ export default function Home() {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
-          <a
-            href="/assets/Resume.pdf"
-            download={true}
+          <Link
+            href="/resume"
             className="px-8 shadow-lg cursor-pointer py-3 bg-[var(--bg-50)]/30 hover:bg-[var(--bg-50)]/50 backdrop-blur-sm rounded-xl font-medium transition-all hover:scale-105 flex items-center gap-2">
             Resume
             <MdOutlineDownloading className="w-5 h-5" />
-          </a>
-          <button
-            onClick={() =>
-              toast.loading("feature's not ready yet!", { duration: 4000 })
-            }
+          </Link>
+          <a
+            href="https://github.com/uixreza"
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-8 shadow-lg py-3 cursor-pointer bg-[var(--bg-50)]/50 hover:bg-[var(--bg-50)]/70 backdrop-blur-sm rounded-xl font-medium transition-all hover:scale-105 flex items-center gap-2">
-            Schedule Call
+            Github
             <TbArrowNarrowRight className="w-5 h-5" />
-          </button>
+          </a>
         </div>
       </div>
     </div>
