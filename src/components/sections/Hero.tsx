@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex h-[100vh] w-full flex-col justify-end overflow-hidden"
+      className="hero-section relative flex h-[100vh] w-full flex-col justify-end overflow-hidden"
     >
       <div className="hero-backdrop" aria-hidden="true">
         <div className="hero-art" />

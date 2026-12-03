@@ -299,6 +299,36 @@ section[id] {
   --accent-glow: rgba(181, 242, 59, 0.22);
 }
 
+/* Keep textual accents green in light mode as they are in dark mode */
+[data-theme="light"] .section-title .accent,
+[data-theme="light"] .text-accent,
+[data-theme="light"] .eyebrow-accent {
+  color: #b5f23b;
+}
+
+[data-theme="light"] .eyebrow::before {
+  background: #b5f23b;
+}
+
+/* Dark header variant used at the top of the page in light mode */
+.header-dark {
+  --bg: #070a08;
+  --bg-70: #101510;
+  --bg-50: #151c15;
+  --bg-30: #1c251c;
+  --foreground: #f3f4ed;
+  --text: #f3f4ed;
+  --text-60: rgba(243, 244, 237, 0.62);
+  --text-40: rgba(243, 244, 237, 0.42);
+  --text-30: rgba(243, 244, 237, 0.3);
+  --muted: #a0a59a;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #b5f23b;
+  --accent-contrast: #070a08;
+  --accent-glow: rgba(181, 242, 59, 0.22);
+  color: var(--text);
+}
+
 @media (max-width: 1023px) {
   .hero-art {
     background-position: 66% center;
@@ -309,6 +339,27 @@ section[id] {
   .hero-art {
     background-position: 66% 32%;
   }
+}
+
+/* Show the artwork without gradients and keep hero text styled as it is in
+   dark mode on every screen size. */
+.hero-section {
+  --foreground: #f3f4ed;
+  --text: #f3f4ed;
+  --text-60: rgba(243, 244, 237, 0.62);
+  --text-40: rgba(243, 244, 237, 0.42);
+  --text-30: rgba(243, 244, 237, 0.3);
+  --muted: #a0a59a;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #b5f23b;
+  --accent-contrast: #070a08;
+  --accent-glow: rgba(181, 242, 59, 0.22);
+  color: var(--text);
+}
+
+.hero-veil,
+.hero-fade {
+  display: none;
 }
 
 /* Motion */

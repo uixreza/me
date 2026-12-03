@@ -46,14 +46,23 @@ export default function Header() {
   const isActive = (href: string) => pathname === href;
   const themeLabel = mounted && theme === "light" ? "Switch to dark theme" : "Switch to light theme";
 
+  const isLightTheme = mounted && theme === "light";
+  const compactLight = isLightTheme && scrolled;
+  const darkTop = !mounted || (isLightTheme && !scrolled);
+
+  const headerClassName = [
+    "fixed top-0 z-[90] transition-all duration-500",
+    compactLight
+      ? "inset-x-0 border-b border-[var(--border)] bg-[var(--bg)] shadow-[0_12px_40px_rgba(0,0,0,0.08)]"
+      : darkTop
+        ? "header-dark inset-x-0 border-b border-transparent bg-[#070a08]"
+        : `inset-x-0 border-b bg-[var(--bg)] ${
+            scrolled || menuOpen ? "border-[var(--border)]" : "border-transparent"
+          }`,
+  ].join(" ");
+
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-[90] border-b bg-[var(--bg)] transition-colors duration-500 ${
-        scrolled || menuOpen
-          ? "border-[var(--border)]"
-          : "border-transparent"
-      }`}
-    >
+    <header className={headerClassName}>
       <div className="container-shell flex h-16 items-center justify-between gap-6">
         <Link
           href="/"
