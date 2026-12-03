@@ -4,7 +4,7 @@ A Next.js 15 / React 19 / TypeScript portfolio built with Tailwind CSS v4 and th
 
 ## Design
 
-- Dark theme: green `#B5F23B` on near-black `#070A08`, with `public/assets/img/background.png` as the hero artwork.
+- Dark theme: green `#B5F23B` on near-black `#070A08`, with `public/assets/img/background.webp` as the hero artwork.
 - Light theme: high-contrast white `#FFFFFF` and black `#000000`, using the same hero artwork with a grayscale filter.
 - Theme state is managed by `next-themes` through `data-theme` on `<html>`.
 - Hero, About, Experience, Work, Tech Stack, and Contact sections live in `src/components/sections`.

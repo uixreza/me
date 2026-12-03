@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "Reza Kamali Portfolio",
     images: [
       {
-        url: "/assets/img/background.png",
+        url: "/assets/img/background.webp",
         width: 1672,
         height: 941,
         alt: "A masked figure standing apart from a crowd of green figures",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/assets/img/background.png"],
+    images: ["/assets/img/background.webp"],
   },
   robots: {
     index: true,

@@ -262,7 +262,7 @@ section[id] {
 .hero-art {
   position: absolute;
   inset: 0;
-  background-image: url("/assets/img/background.png");
+  background-image: url("/assets/img/background.webp");
   background-size: cover;
   background-position: 68% center;
   transform: scale(1.01);
