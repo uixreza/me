@@ -299,17 +299,6 @@ section[id] {
   --accent-glow: rgba(181, 242, 59, 0.22);
 }
 
-/* Keep textual accents green in light mode as they are in dark mode */
-[data-theme="light"] .section-title .accent,
-[data-theme="light"] .text-accent,
-[data-theme="light"] .eyebrow-accent {
-  color: #b5f23b;
-}
-
-[data-theme="light"] .eyebrow::before {
-  background: #b5f23b;
-}
-
 /* Dark header variant used at the top of the page in light mode */
 .header-dark {
   --bg: #070a08;

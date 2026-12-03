@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
@@ -67,9 +68,16 @@ export default function Header() {
         <Link
           href="/"
           aria-label="Reza — home"
-          className="group inline-flex items-baseline font-display text-xl font-bold tracking-[-0.05em] transition-transform duration-300 group-hover:-translate-y-0.5"
+          className="group inline-flex items-center transition-transform duration-300 group-hover:-translate-y-0.5"
         >
-          REZA<span className="accent-green text-accent">.</span>
+          <Image
+            src="/assets/img/Icon.png"
+            alt="Reza"
+            width={552}
+            height={552}
+            priority
+            className="h-9 w-9 object-contain"
+          />
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-8 lg:flex">
