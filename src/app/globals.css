@@ -38,6 +38,10 @@
   --veil-3: rgba(7, 10, 8, 0.66);
   --veil-4: rgba(7, 10, 8, 0.16);
   --veil-5: rgba(7, 10, 8, 0.3);
+
+  --cursor-ring: #b5f23b;
+  --cursor-ring-glow: rgba(181, 242, 59, 0.35);
+  --cursor-ring-fill: rgba(181, 242, 59, 0.14);
 }
 
 [data-theme="light"] {
@@ -66,6 +70,10 @@
   --veil-3: rgba(255, 255, 255, 0.66);
   --veil-4: rgba(255, 255, 255, 0.16);
   --veil-5: rgba(255, 255, 255, 0.3);
+
+  --cursor-ring: #000000;
+  --cursor-ring-glow: rgba(0, 0, 0, 0.22);
+  --cursor-ring-fill: rgba(0, 0, 0, 0.1);
 }
 
 * {
@@ -435,6 +443,53 @@ a:hover .scroll-arrow {
   transform: translateY(3px);
 }
 
+/* Delayed cursor ring (green in dark mode, black in light mode) */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--cursor-ring);
+  background-color: transparent;
+  box-shadow: 0 0 14px var(--cursor-ring-glow);
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.custom-cursor.is-active .custom-cursor-ring {
+  transform: translate(-50%, -50%) scale(1.55);
+  background-color: var(--cursor-ring-fill);
+  box-shadow: 0 0 22px var(--cursor-ring-glow);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -451,6 +506,10 @@ a:hover .scroll-arrow {
     opacity: 1;
     transform: none;
     filter: none;
+  }
+
+  .custom-cursor {
+    display: none;
   }
 }
 

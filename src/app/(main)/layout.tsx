@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Toaster } from "react-hot-toast";
 import Controller from "@/components/Controller";
+import CustomCursor from "@/components/CustomCursor";
 
 const title = "Reza Kamali — Web Developer / Full-Stack";
 const description =
@@ -80,6 +81,7 @@ export default function MainLayout({
       {children}
       <Footer />
       <Controller />
+      <CustomCursor />
       <Toaster
         position="bottom-left"
         reverseOrder={false}

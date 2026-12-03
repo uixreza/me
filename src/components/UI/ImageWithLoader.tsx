@@ -26,7 +26,8 @@ export default function ImageWithLoader({
     <div
       className={`relative ${width ? `w-[${width}px]` : "w-full"} ${
         height ? `h-[${height}px]` : "h-full"
-      } ${className || ""}`}>
+      } ${className || ""}`}
+    >
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center bg-[var(--bg-70)]">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--border)] border-t-accent"></div>
