@@ -136,25 +136,19 @@ export default function ContactPage() {
               Direct lines
             </p>
             <ul className="mt-6 space-y-3">
-              {contactDetails.links.map((link) =>
-                link.placeholder ? (
-                  <li key={link.label} className="chip cursor-not-allowed opacity-60">
+              {contactDetails.links.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                    className="chip hover:text-accent"
+                  >
                     {link.label}
-                  </li>
-                ) : (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-                      rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                      className="chip hover:text-accent"
-                    >
-                      {link.label}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                ),
-              )}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
             </ul>
 
             <details className="group mt-10 border-t border-[var(--border)] pt-5">
@@ -299,12 +293,6 @@ export default function ContactPage() {
                   </>
                 )}
               </button>
-
-              <p className="text-muted text-xs leading-relaxed">
-                Delivery is handled by <code>POST /api/contact</code>. Configure
-                SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and RECEIVER_EMAIL on
-                the server to enable email delivery.
-              </p>
             </form>
           </div>
         </div>

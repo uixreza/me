@@ -48,10 +48,10 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[90] transition-colors duration-500 ${
+      className={`fixed inset-x-0 top-0 z-[90] border-b bg-[var(--bg)] transition-colors duration-500 ${
         scrolled || menuOpen
-          ? "border-b border-[var(--border)] bg-[var(--bg-glass)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
+          ? "border-[var(--border)]"
+          : "border-transparent"
       }`}
     >
       <div className="container-shell flex h-16 items-center justify-between gap-6">
@@ -60,7 +60,7 @@ export default function Header() {
           aria-label="Reza — home"
           className="group inline-flex items-baseline font-display text-xl font-bold tracking-[-0.05em] transition-transform duration-300 group-hover:-translate-y-0.5"
         >
-          REZA<span className="text-accent">.</span>
+          REZA<span className="accent-green text-accent">.</span>
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-8 lg:flex">
@@ -81,7 +81,7 @@ export default function Header() {
 
           <span className="hidden h-4 w-px bg-[var(--border)] xl:block" />
 
-          <div className="hidden items-center gap-2 xl:flex">
+          <div className="accent-green hidden items-center gap-2 xl:flex">
             <span className="status-dot" aria-hidden="true" />
             <span className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-accent">
               Available for work
@@ -155,7 +155,7 @@ export default function Header() {
             ))}
 
             <div className="flex items-center justify-between pt-5">
-              <div className="flex items-center gap-2">
+              <div className="accent-green flex items-center gap-2">
                 <span className="status-dot" aria-hidden="true" />
                 <span className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-accent">
                   Available for work

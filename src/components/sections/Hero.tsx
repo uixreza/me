@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden"
+      className="relative flex h-[100vh] w-full flex-col justify-end overflow-hidden"
     >
       <div className="hero-backdrop" aria-hidden="true">
         <div className="hero-art" />
@@ -15,7 +15,7 @@ export default function Hero() {
         <div className="hero-fade" />
       </div>
 
-      <div className="container-shell relative z-10 flex flex-1 flex-col justify-center pb-36 pt-36 lg:pb-40 lg:pt-44">
+      <div className="container-shell relative z-10 flex flex-1 flex-col justify-center py-[clamp(3.5rem,9vh,8rem)]">
         <div className="max-w-4xl">
           <p className="hero-reveal hero-reveal-1 eyebrow">WEB DEVELOPER / FULL-STACK</p>
 
@@ -24,23 +24,18 @@ export default function Hero() {
             className="mt-7 font-display text-[clamp(3.2rem,9vw,8.5rem)] font-bold uppercase leading-[0.84] tracking-[-0.06em]"
           >
             <span className="hero-reveal hero-reveal-2 block">I BUILD</span>
-            <span className="hero-reveal hero-reveal-3 hero-green block text-accent">
+            <span className="hero-reveal hero-reveal-3 accent-green block text-accent">
               DIGITAL
             </span>
             <span className="hero-reveal hero-reveal-4 block">
-              EXPERIENCES<span className="hero-green text-accent">.</span>
+              EXPERIENCES<span className="accent-green text-accent">.</span>
             </span>
           </h1>
 
-          <p className="hero-reveal hero-reveal-5 text-muted mt-8 max-w-xl text-base leading-relaxed md:text-lg">
-            I design and develop thoughtful, high-performance web experiences —
-            from interface to backend.
-          </p>
-
-          <div className="hero-reveal hero-reveal-6 mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="hero-reveal hero-reveal-5 mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button
               href="/experience"
-              className="hero-green"
+              className="accent-green"
               icon={<FiArrowUpRight aria-hidden="true" />}
             >
               Explore my work
@@ -78,7 +73,7 @@ export default function Hero() {
             <span aria-hidden="true" className="hidden h-px w-16 bg-[var(--border)] sm:block lg:w-24" />
             <Link
               href="#about"
-              className="inline-flex items-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--text-60)] transition-colors duration-300 hover:text-accent"
+              className="inline-flex items-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:text-accent"
             >
               Scroll to explore
               <span className="scroll-arrow" aria-hidden="true">

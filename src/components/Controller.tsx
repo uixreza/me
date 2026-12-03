@@ -21,7 +21,7 @@ export default function Controller() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[80] flex items-center gap-3 border border-[var(--border)] bg-[var(--bg-glass)] px-3 py-2 backdrop-blur-xl">
+    <div className="accent-green fixed bottom-5 right-5 z-[80] flex items-center gap-3 border border-[var(--border)] bg-[var(--bg-glass)] px-3 py-2 shadow-[0_0_30px_var(--accent-glow)] backdrop-blur-xl">
       <div className="relative">
         <div className="relative h-10 w-10 overflow-hidden border border-[var(--border)]">
           <Image
