@@ -1,12 +1,17 @@
-import { Jost } from "next/font/google";
+import { Geist, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
-const JostFont = Jost({
-  variable: "--font-jost",
+
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
 });
-// app/dash/layout.tsx
-export default function DashboardLayout({
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space",
+  subsets: ["latin"],
+});
+
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -14,13 +19,10 @@ export default function DashboardLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${JostFont.variable} antialiased flex justify-center`}
-        style={{ touchAction: "pan-x pan-y", overscrollBehavior: "contain" }} // 👈 CSS fallback for pinch zoom
+        className={`${geist.variable} ${spaceGrotesk.variable} antialiased`}
+        style={{ overscrollBehavior: "contain" }}
       >
         {children}
-
-        <Script src="https://cdnjs.cloudflare.com/ajax/libs/jvectormap/2.0.5/jquery-jvectormap.min.js" />
-        <Script src="https://cdnjs.cloudflare.com/ajax/libs/jvectormap/2.0.5/maps/jquery-jvectormap-iran.js" />
       </body>
     </html>
   );

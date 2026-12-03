@@ -1,47 +1,41 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import Wrapper from "@/components/Wrapper";
 import Header from "@/components/Header";
-import Socials from "@/components/Socials";
 import Footer from "@/components/Footer";
-import Marquee from "@/components/UI/Marquee";
 import { Toaster } from "react-hot-toast";
 import Controller from "@/components/Controller";
 
+const title = "Reza Kamali — Web Developer / Full-Stack";
+const description =
+  "I design and develop thoughtful, high-performance web experiences — from interface to backend. Stand out from the crowd.";
+
 export const metadata: Metadata = {
-  title: "Reza Kamali | Portfolio",
-  description:
-    "Full-stack developer & bug hunter 👾 — Crafting secure, performant, and beautiful applications.",
+  title,
+  description,
   keywords: [
     "Reza Kamali",
     "portfolio",
+    "web developer",
     "full-stack developer",
-    "bug hunter",
-    "web security",
-    "JavaScript",
     "Next.js",
+    "React",
+    "TypeScript",
+    "NestJS",
   ],
   metadataBase: new URL("https://uixreza.ir"),
   alternates: { canonical: "https://uixreza.ir" },
-  viewport:
-    "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no", // 👈 disable pinch zoom
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ecf0f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#161616" },
-  ],
-  appleWebApp: { statusBarStyle: "black-translucent" },
   openGraph: {
-    title: "Reza Kamali | Portfolio",
-    description:
-      "Full-stack developer & bug hunter 👾 — Crafting secure, performant, and beautiful applications.",
+    title,
+    description,
     url: "https://uixreza.ir",
     siteName: "Reza Kamali Portfolio",
     images: [
       {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Reza Kamali Portfolio Screenshot",
+        url: "/assets/img/background.png",
+        width: 1672,
+        height: 941,
+        alt: "A masked figure standing apart from a crowd of green figures",
       },
     ],
     locale: "en_US",
@@ -49,11 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Reza Kamali | Portfolio",
-    description:
-      "Full-stack developer & bug hunter 👾 — Crafting secure, performant, and beautiful applications.",
-    images: ["/og-image.jpg"],
-    creator: "@your_twitter_handle",
+    title,
+    description,
+    images: ["/assets/img/background.png"],
   },
   robots: {
     index: true,
@@ -68,24 +60,39 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#070a08" },
+  ],
+};
+
+export default function MainLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <>
-      <Marquee />
-      <Wrapper>
-        <div className="transition-all px-3 pt-28 sm:pb-10 [&>*]:my-1 max-w-3xl w-full flex justify-center flex-col items-center">
-          <Header />
-          {children}
-          <Socials />
-          <Footer />
-        </div>
-      </Wrapper>
-      <Toaster position="bottom-left" reverseOrder={false} />
+    <Wrapper>
+      <Header />
+      {children}
+      <Footer />
       <Controller />
-    </>
+      <Toaster
+        position="bottom-left"
+        reverseOrder={false}
+        toastOptions={{
+          style: {
+            background: "var(--bg-70)",
+            color: "var(--foreground)",
+            border: "1px solid var(--border)",
+            borderRadius: "0.5rem",
+            fontSize: "0.875rem",
+          },
+        }}
+      />
+    </Wrapper>
   );
 }

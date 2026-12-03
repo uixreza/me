@@ -1,75 +1,59 @@
-"use client";
-import React from "react";
-import { CiCirclePlus } from "react-icons/ci";
+import Link from "next/link";
+import { FiArrowLeft, FiArrowRight, FiDownload } from "react-icons/fi";
 import { MdCopyAll } from "react-icons/md";
-import { IoIosArrowRoundForward } from "react-icons/io";
-import { PiMailbox } from "react-icons/pi";
-import { useRouter } from "next/navigation";
-import { HiOutlineLogin } from "react-icons/hi";
-type Props = {
+
+type ActionProps = {
   action?: () => void;
 };
-type copyProps = {
+
+type CopyProps = {
   handleCopy: () => void;
 };
-// all buttons
-export const HireButton = () => {
-  const router = useRouter();
-  return (
-    <button
-      onClick={() => router.push("/contact")}
-      className="text-[15px] cursor-pointer font-light bg-[var(--bg-50)] shadow-md hover:shadow-none transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
-      <CiCirclePlus />
-      Hire Me
-    </button>
-  );
-};
-export const LoginButton = () => {
-  const router = useRouter();
-  return (
-    <button
-      onClick={() => router.push("/contact")}
-      className="text-[15px] cursor-pointer font-light bg-purple-500/10 shadow-md hover:shadow-none transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
-      <HiOutlineLogin />
-      Login
-    </button>
-  );
-};
-export const SendMail = () => {
-  return (
-    <button className="text-[15px] cursor-pointer font-light bg-[var(--bg-50)] shadow-md hover:shadow-none transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
-      <PiMailbox />
-      Send Message
-    </button>
-  );
-};
-export const CopyEmailButton = ({ handleCopy }: copyProps) => {
-  return (
-    <button
-      onClick={() => handleCopy()}
-      className="text-[15px] cursor-pointer font-light border-2 border-[var(--bg-50)] transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
-      <MdCopyAll />
-      Copy Email
-    </button>
-  );
-};
-export const BackToHome = () => {
-  const router = useRouter();
-  return (
-    <button
-      onClick={() => router.push("/")}
-      className="text-[15px] cursor-pointer font-light border-2 border-[var(--bg-50)] transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
-      Return Home
-    </button>
-  );
-};
-export const ViewAllButton = ({ action }: Props) => {
-  return (
-    <button
-      onClick={() => action}
-      className="text-[15px] group cursor-pointer font-light bg-[var(--bg-30)] shadow-md hover:shadow-none transition-shadow py-2 px-4 flex flex-row items-center gap-2 rounded-md">
-      View All
-      <IoIosArrowRoundForward className="opacity-50 transition-all group-hover:opacity-100 group-hover:ml-2" />
-    </button>
-  );
-};
+
+export const HireButton = () => (
+  <Link href="/contact" className="btn btn-primary">
+    Hire me
+    <FiArrowRight aria-hidden="true" />
+  </Link>
+);
+
+export const LoginButton = () => (
+  <Link href="/contact" className="btn btn-ghost">
+    Login
+  </Link>
+);
+
+export const SendMail = () => (
+  <Link href="/contact" className="btn btn-primary">
+    Send message
+    <FiArrowRight aria-hidden="true" />
+  </Link>
+);
+
+export const CopyEmailButton = ({ handleCopy }: CopyProps) => (
+  <button type="button" onClick={handleCopy} className="btn btn-ghost">
+    <MdCopyAll aria-hidden="true" />
+    Copy email
+  </button>
+);
+
+export const BackToHome = () => (
+  <Link href="/" className="btn btn-ghost">
+    <FiArrowLeft aria-hidden="true" />
+    Back to home
+  </Link>
+);
+
+export const DownloadButton = ({ action }: ActionProps) => (
+  <button type="button" onClick={action} className="btn btn-primary">
+    Download
+    <FiDownload aria-hidden="true" />
+  </button>
+);
+
+export const ViewAllButton = ({ action }: ActionProps) => (
+  <button type="button" onClick={action} className="btn btn-ghost">
+    View all
+    <FiArrowRight aria-hidden="true" />
+  </button>
+);

@@ -55,7 +55,6 @@ const TextType = ({
   const containerRef = useRef<HTMLElement>(null);
 
   const textArray = Array.isArray(text) ? text : [text];
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const getRandomSpeed = () => {
     if (!variableSpeed) return typingSpeed;
     const { min, max } = variableSpeed;
@@ -63,7 +62,7 @@ const TextType = ({
   };
 
   const getCurrentTextColor = () => {
-    if (textColors.length === 0) return "#ffffff";
+    if (textColors.length === 0) return "currentColor";
     return textColors[currentTextIndex % textColors.length];
   };
 

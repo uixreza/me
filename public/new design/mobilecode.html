@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Geist:wght@400;500;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#121318;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-secondary": "#4c007d", surface: "#121318", "tertiary-fixed-dim": "#ffb868", "surface-bright": "#38393f", "on-error-container": "#ffdad6", "on-primary-fixed-variant": "#3e4c00", "on-surface-variant": "#c5c9ad", "secondary-fixed": "#f2daff", "surface-container-highest": "#34343a", outline: "#8f937a", "secondary-fixed-dim": "#e0b6ff", "outline-variant": "#454934", "on-primary-fixed": "#171e00", "primary-fixed-dim": "#b1d500", "inverse-primary": "#536500", "secondary-container": "#6d11ad", "inverse-on-surface": "#2f3036", "surface-container-lowest": "#0d0e13", "on-tertiary-fixed": "#2b1700", "on-secondary-container": "#d7a4ff", "on-error": "#690005", "surface-dim": "#121318", "tertiary-fixed": "#ffddbb", secondary: "#e0b6ff", "surface-container-low": "#1a1b21", "on-primary-container": "#596c00", primary: "#ffffff", "on-tertiary-container": "#905700", "tertiary-container": "#ffddbb", "surface-container-high": "#292a2f", "on-secondary-fixed": "#2e004e", "error-container": "#93000a", "on-tertiary": "#482900", "inverse-surface": "#e3e1e9", tertiary: "#ffffff", "on-surface": "#e3e1e9", "on-primary": "#2a3400", "primary-fixed": "#ccf228", background: "#121318", "surface-container": "#1e1f25", "primary-container": "#ccf228", "surface-variant": "#34343a", error: "#ffb4ab", "surface-tint": "#b1d500", "on-secondary-fixed-variant": "#6a0baa", "on-background": "#e3e1e9", "on-tertiary-fixed-variant": "#673d00"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"space-md": "1rem", "margin-mobile": "1.25rem", "space-2xl": "4rem", "space-sm": "0.5rem", gutter: "1.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "gutter-mobile": "1rem", margin: "3rem", "space-3xl": "6rem"}, fontFamily: {"headline-lg-mobile": ["Space Grotesk"], "body-md": ["Geist"], "body-lg": ["Geist"], "headline-hero-mobile": ["Space Grotesk"], "headline-md": ["Space Grotesk"], "label-mono-lg": ["Space Mono"], "headline-lg": ["Space Grotesk"], "body-sm": ["Geist"], "headline-hero": ["Space Grotesk"], "label-mono-sm": ["Space Mono"], "headline-sm": ["Space Grotesk"], headline: ["Space Grotesk"], display: ["Space Grotesk"], body: ["Geist"], label: ["Space Mono"]}, fontSize: {"headline-lg-mobile": ["32px", {lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-md": ["15px", {lineHeight: "24px", letterSpacing: "-0.005em", fontWeight: "400"}], "body-lg": ["18px", {lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "400"}], "headline-hero-mobile": ["42px", {lineHeight: "46px", letterSpacing: "-0.03em", fontWeight: "700"}], "headline-md": ["32px", {lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "600"}], "label-mono-lg": ["14px", {lineHeight: "18px", letterSpacing: "0.05em", fontWeight: "700"}], "headline-lg": ["48px", {lineHeight: "52px", letterSpacing: "-0.03em", fontWeight: "700"}], "body-sm": ["13px", {lineHeight: "20px", letterSpacing: "0em", fontWeight: "400"}], "headline-hero": ["76px", {lineHeight: "80px", letterSpacing: "-0.04em", fontWeight: "700"}], "label-mono-sm": ["11px", {lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "400"}], "headline-sm": ["22px", {lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-11 h-11 flex items-center justify-center bg-surface-container-high rounded-lg text-primary-container font-headline-sm text-headline-sm font-bold tracking-tight shadow-[0_1px_8px_rgba(0,0,0,0.04)]">RK<span class="text-primary-fixed font-label-mono-sm text-label-mono-sm ml-0.5">_</span></div><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight leading-none">Reza K.</span><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-fixed opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary-fixed"></span></span></div><span class="font-label-mono-sm text-label-mono-sm text-primary-fixed tracking-wider uppercase leading-none mt-0.5">Available for Q3</span></div></div><div class="flex items-center gap-space-xs"><div class="hidden"><span class="font-headline-sm text-headline-sm">Overview</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1WLvw9i7kPvJ824ebir6ZzIt2q9XlpQqD3iXq1JiI70txyaBUVJZPwBZq8GJRX7Kr-KkddbByBU05ESOA_1yLxHoj_rligjTDVEnPj6rfdiDYxi_0-Ez8L6UbAR7edxRNNtA6zOCDB2Szo7V7HO8XjKUKl8vy7lT7Wv8mkwahQvLvGsyR8PLRZZ7tvET2Ie8HrvJmW9-VqHdJxOKws0nag4omhCG6IdhLKmhs0FzW034UK-FiYzdCRR5ObM"/><button aria-label="Toggle Navigation Drawer" class="w-11 h-11 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface hover:text-primary-container transition-colors"><span class="material-symbols-outlined text-[22px]">menu</span></button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full text-on-surface">
+<!-- TOP HERO AMBIENT CANVAS -->
+<section class="relative w-full px-margin-mobile pt-4 pb-8 flex flex-col gap-6 overflow-hidden">
+<!-- Atmospheric Glow Nodes -->
+<div class="absolute -top-12 -left-20 w-64 h-64 bg-primary-fixed/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-48 -right-24 w-72 h-72 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Live Telemetry Status Badge -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low/90 backdrop-blur-md self-start shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-fixed opacity-80"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary-fixed shadow-[0_0_8px_#ccf228]"></span>
+</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant font-medium tracking-tight">
+        AVAILABLE FOR WORK <span class="text-primary-fixed">•</span> Q2 2026 <span class="text-outline">•</span> GMT+3:30
+      </span>
+</div>
+<!-- Terminal Command Line & Hero Title -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-lg text-label-mono-lg text-primary-fixed tracking-wider font-bold">_&gt; FULL-STACK ARCHITECT</span>
+</div>
+<h1 class="font-headline-hero-mobile text-headline-hero-mobile text-on-surface tracking-tight font-bold">
+        I'm Reza K.
+      </h1>
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug">
+        Crafting digital experiences where bold design meets powerful engineering.
+      </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-1">
+        Web &amp; App developer from Iran 🇮🇷 building uncompromising digital interfaces that seamlessly blend high-impact spatial aesthetics with resilient architectures across Next.js, React Native, Nest.js &amp; Flutter.
+      </p>
+</div>
+<!-- Interactive Hero Avatar Card (DEV_HUD_v4.2) -->
+<div class="relative w-full rounded-xl bg-surface-container-low p-3.5 shadow-xl flex flex-col gap-3">
+<!-- HUD Top Bar with macOS Window Dots -->
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary-fixed"></div>
+</div>
+<div class="font-label-mono-sm text-label-mono-sm text-primary-fixed tracking-widest uppercase">
+          SYS::DEV_HUD_v4.2
+        </div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>
+<span class="font-label-mono-sm text-[9px] uppercase tracking-wider text-outline">ONLINE</span>
+</div>
+</div>
+<!-- Center Portrait Matrix Container -->
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-lowest flex items-center justify-center group">
+<img alt="Reza K. Pixel Art Avatar" class="w-full h-full object-cover select-none" src="https://lh3.googleusercontent.com/aida/AEtjO1WLvw9i7kPvJ824ebir6ZzIt2q9XlpQqD3iXq1JiI70txyaBUVJZPwBZq8GJRX7Kr-KkddbByBU05ESOA_1yLxHoj_rligjTDVEnPj6rfdiDYxi_0-Ez8L6UbAR7edxRNNtA6zOCDB2Szo7V7HO8XjKUKl8vy7lT7Wv8mkwahQvLvGsyR8PLRZZ7tvET2Ie8HrvJmW9-VqHdJxOKws0nag4omhCG6IdhLKmhs0FzW034UK-FiYzdCRR5ObM"/>
+<!-- Futuristic Scanline & HUD Vignette -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80 pointer-events-none"></div>
+<!-- Overlaid Tactile Pill 1 -->
+<div class="absolute top-3 left-3 bg-surface-container-high/90 backdrop-blur-md px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-primary-fixed" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface font-semibold">Flutter &amp; RN Pro</span>
+</div>
+<!-- Overlaid Tactile Pill 2 -->
+<div class="absolute bottom-3 right-3 bg-surface-container-high/90 backdrop-blur-md px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface font-semibold">12+ Yrs Exp</span>
+</div>
+</div>
+<!-- HUD Footer Telemetry Strip -->
+<div class="flex items-center justify-between pt-1 px-1">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-primary-fixed text-[16px]">grade</span>
+<span class="font-label-mono-sm text-label-mono-sm font-semibold tracking-tight text-on-surface">20+ Delivered High-Scale Systems</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="font-label-mono-sm text-[10px] tracking-widest uppercase">NODE::TEH</span>
+</div>
+</div>
+</div>
+<!-- Quick CTAs & Social Signal Chips -->
+<div class="flex flex-col gap-3">
+<div class="grid grid-cols-2 gap-2.5 w-full">
+<!-- Primary Kinetic CTA -->
+<a class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-primary-container text-on-primary-fixed font-label-mono-lg text-label-mono-lg font-bold tracking-tight shadow-[0_0_20px_rgba(204,242,40,0.35)] active:translate-y-0.5 transition-all text-center" href="#contact-dispatch">
+<span>Hire Me</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<!-- Secondary Glass Button -->
+<button class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-mono-lg text-label-mono-lg font-semibold tracking-tight active:scale-[0.98] transition-all text-center" id="copy-email-btn" onclick="navigator.clipboard.writeText('reza@khosroshahi.dev'); this.innerText = 'Copied! ✓'; setTimeout(() =&gt; this.innerText = 'Copy Email', 2000)">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy Email</span>
+</button>
+</div>
+<!-- Social Signal Chips Strip -->
+<div class="flex items-center justify-between gap-1.5 overflow-x-auto py-1">
+<a class="flex-1 min-w-0 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary-fixed transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span class="font-label-mono-sm text-label-mono-sm truncate">GitHub</span>
+</a>
+<a class="flex-1 min-w-0 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary-fixed transition-colors" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span class="font-label-mono-sm text-label-mono-sm truncate">LinkedIn</span>
+</a>
+<a class="flex-1 min-w-0 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary-fixed transition-colors" href="https://twitter.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[16px]">alternate_email</span>
+<span class="font-label-mono-sm text-label-mono-sm truncate">X / Twitter</span>
+</a>
+</div>
+</div>
+</section>
+<!-- METRICS BENTO GRID -->
+<section class="w-full px-margin-mobile py-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-outline uppercase tracking-wider">SYSTEM_METRICS</span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary-fixed font-bold">VERIFIED_DATA</span>
+</div>
+<!-- 2x2 High-Impact Metrics Grid -->
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Metric 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between gap-3 shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed">deployed_code</span>
+<span class="font-label-mono-sm text-[10px] text-outline">PROD</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface leading-none">20+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">Projects Delivered Worldwide</div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between gap-3 shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] text-secondary">sentiment_very_satisfied</span>
+<span class="font-label-mono-sm text-[10px] text-outline">GLOBAL</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface leading-none">15+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">Happy Global Clients</div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between gap-3 shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim">history</span>
+<span class="font-label-mono-sm text-[10px] text-outline">EXP</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface leading-none">12+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">Years in Software Eng.</div>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between gap-3 shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed">health_metrics</span>
+<span class="font-label-mono-sm text-[10px] text-outline">SLA</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface leading-none">99.9%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">Uptime &amp; Test Coverage</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CORE SERVICES & CAPABILITIES -->
+<section class="w-full px-margin-mobile py-6 flex flex-col gap-4">
+<!-- Header with glowing accent dot -->
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-primary-fixed shadow-[0_0_8px_#ccf228]"></span>
+<h2 class="font-label-mono-lg text-label-mono-lg text-primary-fixed font-bold uppercase tracking-wider">
+        ENGINEERING SPECIALIZATIONS
+      </h2>
+</div>
+<!-- Stacked Capability Cards -->
+<div class="flex flex-col gap-3">
+<!-- Service 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">web</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-outline">01 // WEB</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Full-Spectrum Web Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          High-performance server-rendered apps, streaming edge architectures, dynamic micro-frontends, and sub-second web experiences.
+        </p>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Next.js 14+</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">React</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">TypeScript</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Tailwind CSS</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Vercel</span>
+</div>
+</div>
+<!-- Service 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">stay_current_portrait</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-outline">02 // MOBILE</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Mobile App Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Native feeling 60fps iOS &amp; Android platforms, offline-first sync engines, biometric auth, and cross-platform native modules.
+        </p>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">React Native</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Flutter</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Expo EAS</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Dart</span>
+</div>
+</div>
+<!-- Service 3 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-[20px]">database</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-outline">03 // CLOUD</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Full-Stack &amp; Architecture</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Resilient microservice and monolithic enterprise backends, secure relational &amp; caching topologies, and automated Docker orchestration.
+        </p>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Nest.js</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">PostgreSQL</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Redis</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Docker</span>
+</div>
+</div>
+<!-- Service 4 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-outline">04 // INTERACTION</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">UI/UX Engineering &amp; Motion</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Bridging design and code through mathematically precise interaction models, bespoke design token libraries, and fluid gestures.
+        </p>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Design Systems</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Figma-to-Code</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Framer Motion</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[11px] text-on-surface">Tailwind Engine</span>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURED WORKS & SYSTEMS (5 CASE STUDIES) -->
+<section class="w-full px-margin-mobile py-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-secondary shadow-[0_0_8px_#e0b6ff]"></span>
+<h2 class="font-label-mono-lg text-label-mono-lg text-secondary font-bold uppercase tracking-wider">
+          SELECTED PRODUCTIONS
+        </h2>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-outline">05 ARCHIVED</span>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Case Study 1: Lingofam -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3 shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-primary-fixed font-bold uppercase">EDTECH • REAL-TIME</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">open_in_new</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Lingofam</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Online English teaching ecosystem with low-latency WebRTC live classrooms, interactive whiteboard synchronization, and automated teacher scheduling.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">WebRTC</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">React</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Node.js</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Socket.io</span>
+</div>
+</div>
+<!-- Case Study 2: Nazaninghodsi -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3 shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-secondary font-bold uppercase">PORTFOLIO • COMMERCE</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">open_in_new</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Nazaninghodsi</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Bespoke editorial photography showcase, limited edition gallery print sales pipeline with high-resolution progressive zoom and fluid transitions.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Next.js 14</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Tailwind</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Stripe/ZarinPal</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Cloudflare</span>
+</div>
+</div>
+<!-- Case Study 3: Mechanimix -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3 shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary-fixed-dim font-bold uppercase">TURKEY • INDUSTRIAL IOT</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">open_in_new</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Mechanimix</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Industrial machinery telemetry and mobile diagnostics command unit with live Bluetooth/MQTT sensor streaming and critical failure alarms.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Flutter</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">MQTT</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">BLE</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">TimescaleDB</span>
+</div>
+</div>
+<!-- Case Study 4: Hominex -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3 shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-primary-fixed font-bold uppercase">BOJNORD • PROPTECH</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">open_in_new</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Hominex</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Regional real estate platform featuring dynamic vector geospatial property mapping, interactive 3D virtual walkthroughs, and instant tour booking.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">React Native</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Mapbox</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Three.js</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">PostGIS</span>
+</div>
+</div>
+<!-- Case Study 5: Sharjino -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3 shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-secondary font-bold uppercase">MASHHAD • FINTECH</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">open_in_new</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Sharjino</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Consumer fintech mobile wallet facilitating lightning-fast micro-transactions, cellular airtime top-ups, and encrypted ledger transaction histories.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">React Native</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Nest.js</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">Redis Locks</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-sm text-[10px] text-on-surface">HMAC Auth</span>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE TECH STACK MATRIX -->
+<section class="w-full px-margin-mobile py-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-primary-fixed shadow-[0_0_8px_#ccf228]"></span>
+<h2 class="font-label-mono-lg text-label-mono-lg text-primary-fixed font-bold uppercase tracking-wider">
+          TECH STACK MATRIX
+        </h2>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-outline">v2026.04</span>
+</div>
+<!-- Category Tabs Navigation -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="stack-tabs">
+<button class="stack-tab active px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-mono-sm text-label-mono-sm font-bold transition-all" onclick="filterStack('all', this)">All</button>
+<button class="stack-tab px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-mono-sm text-label-mono-sm font-medium transition-all" onclick="filterStack('frontend', this)">Frontend</button>
+<button class="stack-tab px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-mono-sm text-label-mono-sm font-medium transition-all" onclick="filterStack('mobile', this)">Mobile</button>
+<button class="stack-tab px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-mono-sm text-label-mono-sm font-medium transition-all" onclick="filterStack('backend', this)">Backend</button>
+<button class="stack-tab px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-mono-sm text-label-mono-sm font-medium transition-all" onclick="filterStack('tools', this)">Tools &amp; Infra</button>
+</div>
+<!-- Tech Stack Interactive Chips -->
+<div class="flex flex-wrap gap-2 pt-1" id="stack-container">
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="frontend">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>Next.js 14+
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="frontend">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>React 19
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="frontend">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>TypeScript
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="frontend">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>Tailwind CSS
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="mobile">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>React Native
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="mobile">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Flutter
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="mobile">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Expo EAS
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="mobile">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Dart
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="backend">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>Nest.js
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="backend">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>PostgreSQL
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="backend">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>Redis
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="backend">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>GraphQL
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="tools">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>Docker
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="tools">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>GitHub Actions
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="tools">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>Figma API
+      </span>
+<span class="stack-chip px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-mono-sm text-label-mono-sm flex items-center gap-2" data-cat="tools">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>Vercel Edge
+      </span>
+</div>
+</section>
+<!-- CONTACT DISPATCH / TERMINAL COMMUNICATOR -->
+<section class="w-full px-margin-mobile py-8 flex flex-col gap-4" id="contact-dispatch">
+<!-- Header -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-primary-fixed shadow-[0_0_8px_#ccf228]"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary-fixed font-bold uppercase tracking-widest">TRANSMIT_DISPATCH</span>
+</div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">Let's Build Something Amazing</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Have a project in mind, an architectural hurdle, or an exciting contract opportunity? Transmit your requirements directly.
+      </p>
+</div>
+<!-- Terminal Dispatch Form -->
+<form class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3.5 shadow-xl" onsubmit="event.preventDefault(); const btn = document.getElementById('submit-btn'); btn.innerText = 'Transmission Sent! 🚀'; btn.classList.add('bg-secondary'); setTimeout(() =&gt; { btn.innerText = 'Transmit Inquiry'; btn.classList.remove('bg-secondary'); }, 3000);">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-mono-sm text-[10px] text-outline font-bold uppercase tracking-wider">COMMAND_PROMPT &gt; DISPATCH_INQUIRY</span>
+<span class="w-2 h-2 rounded-full bg-primary-fixed animate-ping"></span>
+</div>
+<!-- Studio / Company Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant flex items-center gap-1">
+<span class="text-primary-fixed">&gt;_</span> Client / Studio Name
+        </label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary-fixed placeholder:text-outline" placeholder="e.g. Acme Spatial Lab" required="" type="text"/>
+</div>
+<!-- Contact Email -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant flex items-center gap-1">
+<span class="text-primary-fixed">&gt;_</span> Email Address
+        </label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary-fixed placeholder:text-outline" placeholder="name@organization.com" required="" type="email"/>
+</div>
+<!-- Scope & Budget Target -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-mono-sm text-label-mono-sm text-on-surface-variant flex items-center gap-1">
+<span class="text-primary-fixed">&gt;_</span> Project Scope &amp; Target Budget
+        </label>
+<textarea class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary-fixed placeholder:text-outline resize-none" placeholder="Brief overview of project goals, estimated timeline, and tech stack expectations..." required="" rows="3"></textarea>
+</div>
+<!-- Submit Action Button -->
+<button class="w-full mt-2 py-3.5 px-4 rounded-lg bg-primary-container text-on-primary-fixed font-label-mono-lg text-label-mono-lg font-bold tracking-tight shadow-[0_0_20px_rgba(204,242,40,0.35)] active:translate-y-0.5 transition-all text-center flex items-center justify-center gap-2" id="submit-btn" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Transmit Inquiry</span>
+</button>
+</form>
+<!-- Quick Supplemental Resources -->
+<div class="grid grid-cols-2 gap-2.5 pt-1">
+<a class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">description</span>
+<span class="font-label-mono-sm text-label-mono-sm font-semibold">Resume.pdf</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">download</span>
+</a>
+<a class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant hover:text-on-surface transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">terminal</span>
+<span class="font-label-mono-sm text-label-mono-sm font-semibold">Repositories</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+<!-- Terminal Footer Status Line -->
+<div class="flex items-center justify-between pt-4 pb-2 text-on-surface-variant">
+<div class="flex items-center gap-1.5 font-label-mono-sm text-[10px] text-outline">
+<span class="h-1.5 w-1.5 rounded-full bg-primary-fixed"></span>
+<span>REZA_KHOSROSHAHI // 2026</span>
+</div>
+<span class="font-label-mono-sm text-[10px] text-outline">LATENCY: 18ms</span>
+</div>
+</section>
+<!-- Interactive Stack Filter Script -->
+<script>
+    function filterStack(category, activeBtn) {
+      const tabs = document.querySelectorAll('.stack-tab');
+      tabs.forEach(t => {
+        t.className = 'stack-tab px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-mono-sm text-label-mono-sm font-medium transition-all';
+      });
+      activeBtn.className = 'stack-tab active px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-mono-sm text-label-mono-sm font-bold transition-all';
+
+      const chips = document.querySelectorAll('.stack-chip');
+      chips.forEach(chip => {
+        if (category === 'all' || chip.getAttribute('data-cat') === category) {
+          chip.style.display = 'inline-flex';
+        } else {
+          chip.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-fixed bg-surface-container-high"><div class="flex items-center justify-around h-16 px-gutter-mobile"><a aria-current="page" class="flex flex-col items-center justify-center gap-1 min-w-[56px] min-h-[44px] px-space-xs py-1 rounded-lg transition-all text-primary-fixed bg-surface-container-high" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">terminal</span><span class="font-label-mono-sm text-label-mono-sm">Work</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] min-h-[44px] px-space-xs py-1 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="stack-lab" href="#"><span class="material-symbols-outlined text-[20px]">developer_mode_tv</span><span class="font-label-mono-sm text-label-mono-sm">Lab</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] min-h-[44px] px-space-xs py-1 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="engineering-log" href="#"><span class="material-symbols-outlined text-[20px]">code_blocks</span><span class="font-label-mono-sm text-label-mono-sm">Logs</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] min-h-[44px] px-space-xs py-1 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="profile-bio" href="#"><span class="material-symbols-outlined text-[20px]">person_outline</span><span class="font-label-mono-sm text-label-mono-sm">About</span></a></div></nav></body></html>

@@ -182,7 +182,7 @@ export default function IranMap({ selectedCity, onCitySelect }: IranMapProps) {
           cursor: "pointer",
         },
         hover: {
-          fill: "#3B82F6",
+          fill: "var(--accent)",
           fillOpacity: 0.8,
           cursor: "pointer",
         },
@@ -191,7 +191,7 @@ export default function IranMap({ selectedCity, onCitySelect }: IranMapProps) {
         regions: [
           {
             values: {
-              [IRAN_CODE]: "#3B82F6",
+              [IRAN_CODE]: "var(--accent)",
             },
             attribute: "fill",
           },
@@ -207,7 +207,7 @@ export default function IranMap({ selectedCity, onCitySelect }: IranMapProps) {
           cursor: "pointer",
         },
         hover: {
-          fill: "#3B82F6",
+          fill: "var(--accent)",
           stroke: "#fff",
           strokeWidth: 2,
           r: 8,
@@ -233,7 +233,7 @@ export default function IranMap({ selectedCity, onCitySelect }: IranMapProps) {
         if (shape) {
           shape.setStyle(
             "fill",
-            selectedCity === city.name ? "#3B82F6" : "var(--bg-30)",
+            selectedCity === city.name ? "var(--accent)" : "var(--bg-30)",
           );
         }
       });
@@ -250,9 +250,9 @@ export default function IranMap({ selectedCity, onCitySelect }: IranMapProps) {
         shape.setStyle(
           "fill",
           upper === IRAN_CODE
-            ? "#3B82F6"
+            ? "var(--accent)"
             : isSelected
-              ? "#3B82F6"
+              ? "var(--accent)"
               : "var(--bg-50)",
         );
       });

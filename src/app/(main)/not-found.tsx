@@ -1,15 +1,18 @@
-import React from "react";
 import { BackToHome } from "@/components/UI/Buttons";
 
-export default function notFound() {
+export default function NotFound() {
   return (
-    <div className="bg-[var(--bg-70)] w-full rounded-2xl container p-2 flex flex-col gap-20 py-10">
-      <div className="flex flex-col gap-3 justify-center items-center">
-        <span className="text-7xl">👀</span>
-        <span className="text-4xl">Page not found.</span>
-        <span className="opacity-70 mb-10">The page does not exist.</span>
-        <BackToHome />
+    <main className="flex min-h-[80svh] items-center pt-28">
+      <div className="container-shell">
+        <p className="eyebrow">404 / Lost</p>
+        <h1 className="section-title mt-6">Nothing here.</h1>
+        <p className="text-muted mt-6 max-w-lg text-lg">
+          The page you&apos;re looking for doesn&apos;t exist or has moved.
+        </p>
+        <div className="mt-10">
+          <BackToHome />
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Reza Kamali — Cinematic Developer Portfolio
 
-## Getting Started
+A Next.js 15 / React 19 / TypeScript portfolio built with Tailwind CSS v4 and the existing App Router structure.
 
-First, run the development server:
+## Design
+
+- Dark theme: green `#B5F23B` on near-black `#070A08`, with `public/assets/img/background.png` as the hero artwork.
+- Light theme: high-contrast white `#FFFFFF` and black `#000000`, using the same hero artwork with a grayscale filter.
+- Theme state is managed by `next-themes` through `data-theme` on `<html>`.
+- Hero, About, Experience, Work, Tech Stack, and Contact sections live in `src/components/sections`.
+- Editable content lives in `src/data` (`about.ts`, `experience.ts`, `technologies.ts`, `navigation.ts`, `contact.ts`).
+- Project details come from the existing `public/dt.ts` file.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — landing page
+- `/about`
+- `/experience`
+- `/tech-stack`
+- `/contact`
+- `/resume`
+- `/companies/[name]`
 
-## Learn More
+## Contact form delivery
 
-To learn more about Next.js, take a look at the following resources:
+The contact form posts to `POST /api/contact`. The route uses Nodemailer and requires these server environment variables:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+RECEIVER_EMAIL=
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If these are missing, the API returns `503` and the form shows an error instead of pretending the message was sent. Replace the placeholder LinkedIn URL in `src/data/contact.ts` with your profile link.
 
-## Deploy on Vercel
+## Checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx tsc --noEmit
+npx eslint src
+npm run build
+```
