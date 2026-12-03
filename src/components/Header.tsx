@@ -47,19 +47,18 @@ export default function Header() {
   const isActive = (href: string) => pathname === href;
   const themeLabel = mounted && theme === "light" ? "Switch to dark theme" : "Switch to light theme";
 
+  const isHome = pathname === "/";
   const isLightTheme = mounted && theme === "light";
-  const compactLight = isLightTheme && scrolled;
-  const darkTop = !mounted || (isLightTheme && !scrolled);
+  const transparentTop = !scrolled && !menuOpen;
+  const darkTextTop = transparentTop && (isHome || !isLightTheme);
 
   const headerClassName = [
-    "fixed top-0 z-[90] transition-all duration-500",
-    compactLight
-      ? "inset-x-0 border-b border-[var(--border)] bg-[var(--bg)] shadow-[0_12px_40px_rgba(0,0,0,0.08)]"
-      : darkTop
-        ? "header-dark inset-x-0 border-b border-transparent bg-[#070a08]"
-        : `inset-x-0 border-b bg-[var(--bg)] ${
-            scrolled || menuOpen ? "border-[var(--border)]" : "border-transparent"
-          }`,
+    "fixed inset-x-0 top-0 z-[90] border-b transition-all duration-500",
+    transparentTop
+      ? `border-transparent bg-transparent${darkTextTop ? " header-dark" : ""}`
+      : `border-[var(--border)] bg-[var(--bg)] ${
+          isLightTheme ? "shadow-[0_12px_40px_rgba(0,0,0,0.08)]" : ""
+        }`,
   ].join(" ");
 
   return (
