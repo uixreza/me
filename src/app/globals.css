@@ -301,13 +301,13 @@ section[id] {
 
 @media (max-width: 1023px) {
   .hero-art {
-    background-position: 62% center;
+    background-position: 66% center;
   }
 }
 
 @media (max-width: 640px) {
   .hero-art {
-    background-position: 58% 32%;
+    background-position: 66% 32%;
   }
 }
 
